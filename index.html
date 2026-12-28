@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar Carta de Marear</title>
+<meta name="description" content="Jogo de navegação e comércio no século XVI, em português. Baixe para Windows, Linux ou celular Android.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Fell; src: url(fell.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Alegreya; src: url(alegreya-sans-500.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; min-width: 0; } [hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; align-items: center; background: #1b100a url(fundo.jpg) center / cover fixed; color: #2b1c12; font: 500 17px/1.45 Alegreya, "Segoe UI", sans-serif; }
+main { width: min(480px, 100% - 32px); margin: 28px clamp(16px, 7vw, 110px); }
+h1, h2 { margin: 0; font: 400 26px/1.15 Fell, Georgia, serif; } h1 { font-size: clamp(42px, 11vw, 72px); line-height: .95; text-shadow: 0 0 22px #ecdfbd, 0 0 8px #ecdfbd; }
+.lema { margin: 12px 0 20px; font-size: 20px; text-shadow: 0 0 12px #ecdfbd, 0 0 5px #ecdfbd; }
+.cart { padding: 20px; background: #ecdfbd; border: 8px solid #432a19; border-radius: 4px; box-shadow: 0 0 0 1px #8f6c2e, 0 16px 44px #000a; }
+p, ol { margin: 10px 0 0; } ol { padding-left: 22px; } li { margin: 6px 0; } .sub { color: #5a4226; font-size: 16px; }
+.bt { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 8px 16px; border: 1px solid #5a4226; border-radius: 5px; background: #f5ecd2; color: inherit; font: inherit; font-size: 19px; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.pri { background: linear-gradient(#a83730, #8a2620); border-color: #5f1712; color: #fff3d6; } .bt:hover { filter: brightness(1.06); } .bt:active { transform: translateY(1px); } :focus-visible { outline: 3px solid #1f4e63; outline-offset: 3px; }
+.op { margin-top: 14px; } .op .sub { margin-top: 4px; } .volta { margin-top: 18px; min-height: 44px; font-size: 16px; }
+@media (max-width: 600px) { main { margin: 24px auto; } body { background-position: 30% center; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Carta de Marear</h1>
+  <p class="lema">Navegação e comércio no século XVI.</p>
+  <section class="cart" id="inicio"><button type="button" class="bt pri" id="baixar">Baixar o jogo</button><p class="sub">De graça, em português. Joga sem internet.</p></section>
+  <section class="cart" id="escolha" hidden>
+    <h2 tabindex="-1">Onde você quer jogar?</h2>
+    <div class="op"><a class="bt" data-k="celular" href="https://github.com/miguelpbartolo-boop/carta-de-marear/raw/celular/carta-de-marear-1.4.3.apk">Celular Android</a><p class="sub">Com analógico e botões na tela. Versão 1.4.3, 0,9 MB.</p></div>
+    <div class="op"><a class="bt" data-k="windows" href="https://github.com/miguelpbartolo-boop/carta-de-marear/raw/main/carta-de-marear-1.4.2.exe">Windows</a><p class="sub">Instalador. Versão 1.4.2, 1 MB.</p></div>
+    <div class="op"><a class="bt" data-k="linux" href="carta-de-marear-linux-1.4.3.zip">Linux</a><p class="sub">O jogo numa pasta, para abrir no navegador. Versão 1.4.3, 0,9 MB.</p></div>
+  </section>
+  <section class="cart" id="depois" hidden aria-live="polite">
+    <h2 tabindex="-1">O download começou</h2>
+    <ol data-p="celular" hidden><li>Abra o arquivo baixado, pelo aviso do navegador ou na pasta Downloads.</li><li>O Android avisa que o jogo não veio da loja. Permita e toque em Instalar.</li><li>Se já tem o jogo no celular, instale por cima, sem desinstalar. As partidas continuam.</li></ol>
+    <ol data-p="windows" hidden><li>Abra o arquivo baixado.</li><li>O Windows avisa que não conhece o programa. Escolha Mais informações e depois Executar assim mesmo.</li></ol>
+    <ol data-p="linux" hidden><li>Extraia o arquivo numa pasta sua.</li><li>Abra index.html com o Chrome ou o Chromium.</li></ol>
+    <button type="button" class="bt volta" id="volta">Escolher outro</button>
+  </section>
+</main>
+<script>
+{
+  const $ = i => document.getElementById(i), mostra = k => { for (const s of ['inicio', 'escolha', 'depois']) $(s).hidden = s !== k; const h = $(k).querySelector('h2'); if (h) h.focus({ preventScroll: true }); };
+  // o aparelho de quem abriu vem em destaque
+  const u = navigator.userAgent, eu = /Android/.test(u) ? 'celular' : /Windows/.test(u) ? 'windows' : /Linux/.test(u) ? 'linux' : ''; const m = eu && document.querySelector(`a[data-k=${eu}]`); if (m) { m.classList.add('pri'); $('escolha').querySelector('h2').after(m.parentElement); }
+  $('baixar').onclick = $('volta').onclick = () => mostra('escolha');
+  for (const a of document.querySelectorAll('a[data-k]')) a.addEventListener('click', () => { for (const p of document.querySelectorAll('[data-p]')) p.hidden = p.dataset.p !== a.dataset.k; setTimeout(() => mostra('depois'), 300); });
+}
+</script>
+</body>
+</html>
